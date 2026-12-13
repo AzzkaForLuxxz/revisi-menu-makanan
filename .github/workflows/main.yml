@@ -3,28 +3,27 @@ name: Build C++ EXE
 
 on:
   push:
-    branches: [ "main" ]
+    branches:
+      - main
   workflow_dispatch:
 
 jobs:
   build:
-    runs-on: ubuntu-latest
+    runs-on: windows-latest
 
     steps:
-    - name: Ambil Repository
-      uses: actions/checkout@v4
+      - name: Checkout Repository
+        uses: actions/checkout@v4
 
-    - name: Install Compiler
-      run: |
-        sudo apt-get update
-        sudo apt-get install -y g++-mingw-w64-x86-64
+      - name: Setup Compiler
+        uses: ilammy/msvc-dev-cmd@v1
 
-    - name: Build EXE
-      run: |
-        x86_64-w64-mingw32-g++ main.cpp -o WarungMakan.exe
+      - name: Compile C++
+        run: cl /EHsc /std:c++17 main.cpp /Fe:WarungMakan.exe
+        shell: cmd
 
-    - name: Upload EXE
-      uses: actions/upload-artifact@v4
-      with:
-        name: WarungMakan-EXE
-        path: WarungMakan.exe
+      - name: Upload EXE
+        uses: actions/upload-artifact@v4
+        with:
+          name: WarungMakan
+          path: WarungMakan.exe
